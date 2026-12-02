@@ -1,16 +1,35 @@
-# React + Vite
+# Manajemen Produk (React Router + Tailwind CSS)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikasi frontend Manajemen Produk berbasis React + Vite yang dilengkapi navigasi multi-halaman menggunakan React Router dan styling Tailwind CSS.
 
-Currently, two official plugins are available:
+## Cara Menjalankan Aplikasi
+1. Masuk ke folder `frontend`:
+   ```bash
+   cd frontend
+   ```
+2. Install dependency:
+   ```bash
+   npm install
+   ```
+3. Jalankan server development:
+   ```bash
+   npm run dev
+   ```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Daftar Route
+- `/` : **DashboardPage** — Menampilkan ringkasan statistik (total jenis produk, total nilai aset, dan rata-rata harga).
+- `/products` : **ProductsPage** — Halaman katalog produk dengan pencarian realtime, mode tampilan Grid/List, serta modal Tambah, Edit, dan Hapus produk.
+- `/products/:id` : **ProductDetailPage** — Halaman detail produk dinamis berdasarkan parameter `id` dari URL (menampilkan fallback jika ID tidak ditemukan).
+- `/settings` : **SettingsPage** — Halaman pengaturan mode tampilan katalog (`grid` atau `list`).
+- `*` : **NotFoundPage** — Halaman 404 jika URL yang diakses tidak terdaftar.
 
-## React Compiler
+## Lokasi Shared State
+State bersama (`products` dan `displayMode`) disimpan di komponen induk `frontend/src/App.jsx` di atas `<Routes>`, lalu diteruskan melalui props ke komponen layout dan halaman terkait agar data tetap sinkron saat berpindah halaman.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Pembagian Komponen
+- `components/AppLayout.jsx`: Layout utama berisi Navbar (`NavLink`), badge jumlah produk, dan `<Outlet />` sebagai wadah konten halaman aktif.
+- `pages/DashboardPage.jsx`: Ringkasan metrik inventaris dan tautan ke katalog.
+- `pages/ProductsPage.jsx`: Manajemen daftar produk, filter pencarian, dan 3 modal CRUD.
+- `pages/ProductDetailPage.jsx`: Tampilan detail produk per ID menggunakan `useParams` dan `useNavigate`.
+- `pages/SettingsPage.jsx`: Pengaturan mode tampilan `grid` / `list`.
+- `pages/NotFoundPage.jsx`: Halaman error 404 beserta tombol kembali ke Dashboard.
